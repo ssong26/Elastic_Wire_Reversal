@@ -23,3 +23,4 @@ Times in UTC. Reports and file names refer to the versions of that time. The Gem
 - `audit/codex_full_review.md`: review of the full text, the programs and the Lean statements by GPT-6.3 Astra Light. No error in the main argument; several small gaps, which were then filled. `check_constants.py` was added.
 - `audit/codex_second_review.md`: review of the changed passages by GPT-6.3 Astra Light. No error in the proof; one wrong statement about the programs, corrected.
 - Labels printed by `verify_proof.py` and `verify_n2_strict.py` were changed to agree with the paper. The computations are the same.
+- Final version: one sentence was added to the caption of Figure 1, saying that the wall is drawn slightly outside the unit circle. Nothing else in the paper was changed.
