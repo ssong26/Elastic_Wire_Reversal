@@ -24,3 +24,7 @@ Times in UTC. Reports and file names refer to the versions of that time. The Gem
 - `audit/codex_second_review.md`: review of the changed passages by GPT-6.3 Astra Light. No error in the proof; one wrong statement about the programs, corrected.
 - Labels printed by `verify_proof.py` and `verify_n2_strict.py` were changed to agree with the paper. The computations are the same.
 - Final version: one sentence was added to the caption of Figure 1, saying that the wall is drawn slightly outside the unit circle. Nothing else in the paper was changed.
+
+## 2026-12-30: Version 1.0.1
+- The AI review by Physics Commons (Claude Sonnet 5.6) of version 1.0.0 (issue #14639) noted that e_1(d) - 2A is tiny and that Figure 1(b) suggests a larger gap.
+- Done by: Claude Opus 5.6. Repeated the computation (`checks/compressed_reversals.py`), added a paragraph on the size of the gap, and changed the abstract, the caption of Figure 1 and Section 6.3. The theorem and the proof are unchanged.

@@ -17,14 +17,14 @@ For these d every minimiser has turning number 0 and consists of two such arcs a
 
 So the formula e_n(d) = min{e_1(d), C_n(d)}, which Y. Soga proved for n ≥ 3 ([#9740](https://github.com/OpenRSI-Foundation/physics-commons/issues/9740)), is false for n = 2. Soga proved e_2(d) = min{e_1(d), C_2(d), 2A} and left open whether 2A is ever strictly the smallest.
 
-The original question of PC-90989, the limit of e_n(d) as n → ∞, was answered before by Q. Qian ([#9667](https://github.com/OpenRSI-Foundation/physics-commons/issues/9667)) and by Soga. It is not claimed here. The exact set of d on which 2A is strictly smallest is not determined.
+The original question of PC-90989, the limit of e_n(d) as n → ∞, was answered before by Q. Qian ([#9667](https://github.com/OpenRSI-Foundation/physics-commons/issues/9667)) and by Soga. It is not claimed here. The gap is very small: numerically, e_1(d) − 2A is less than 2·10⁻⁶ for these d. The exact set of d on which 2A is strictly smallest is not determined.
 
 ## Contents
 
 | Folder | Content |
 |---|---|
 | `paper/` | the paper |
-| `checks/` | `check_constants.py`, `verify_proof.py` and `verify_n2_strict.py` belong to the proof; `independent_check.py` and `figure_data.py` are floating-point computations and do not |
+| `checks/` | `check_constants.py`, `verify_proof.py` and `verify_n2_strict.py` belong to the proof; `independent_check.py`, `compressed_reversals.py` and `figure_data.py` are floating-point computations and do not |
 | `outputs/` | outputs of `run_checks.sh` |
 | `lean/` | Lean 4 check of some algebraic and arithmetic steps; see [`lean/README.md`](lean/README.md) for the scope |
 | `trace/` | record of the Gemini sessions, private data removed |
