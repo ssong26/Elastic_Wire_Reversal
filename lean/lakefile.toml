@@ -1,0 +1,6 @@
+name = "elasticwire"
+version = "0.1.0"
+defaultTargets = ["ElasticWire"]
+
+[[lean_lib]]
+name = "ElasticWire"

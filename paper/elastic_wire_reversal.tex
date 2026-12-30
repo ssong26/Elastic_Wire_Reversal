@@ -1,0 +1,569 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx,tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\overline{\mathbb D}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ds}{\,ds}
+\newcommand{\sn}{\operatorname{sn}}
+\newcommand{\cn}{\operatorname{cn}}
+\newcommand{\dn}{\operatorname{dn}}
+\newcommand{\am}{\operatorname{am}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Lstar}{L_*}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+\allowdisplaybreaks
+
+\title{A double-reversal phase for a closed elastic wire in a disk}
+\author{Siyuan Song\\[2pt]
+\small Providence, RI 02906, USA\\
+\small\href{mailto:songsiyuanxjtu@gmail.com}{\texttt{songsiyuanxjtu@gmail.com}}}
+\date{}
+\begin{document}\maketitle
+
+\begin{abstract}
+A closed inextensible elastic wire of length $2\pi n+d$, with $0\le d\le 2\pi$, is confined to the unit disk. It may cross itself and may run along the same arc several times. Let $e_n(d)$ be the least bending energy minus the length. Soga proved that for $n\ge3$ the value $e_n(d)$ is the smaller of two numbers: the value $e_1(d)$ for the shorter wire, and the value $C_n(d)$ of a circle traversed $n+1$ times. For $n=2$ the formula has a third entry $2A$, where $A$ is the least cost of an arc that reverses its direction of travel along the wall. Whether this third entry is ever strictly the smallest was left open. We prove that it is: for every $d\in[0.1143,\,0.1158]$ one has $e_2(d)=2A<\min\{e_1(d),C_2(d)\}$. The minimisers there have turning number zero and consist of two free reversal arcs joined by two wall arcs of equal length. Hence the two-term formula fails for $n=2$, and the condition $n\ge3$ in Soga's theorem cannot be weakened. The proof combines an analysis of free elasticae with computer-assisted interval estimates. The exact set of $d$ on which $2A$ is strictly smallest is not determined. The algebraic and rational-arithmetic steps, but not the variational argument or the interval estimates, are also checked in Lean.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A thin elastic wire pushed into a rigid circular container first lines the wall and then has to fold into the interior. The simplest model asks for the least bending energy of a closed inextensible planar curve of given length inside a disk. For wires that may not cross themselves the problem was studied by Dondl, Mugnai and R\"oger \cite{DMR}, by Wojtowytsch \cite{Woj}, who found the energy just above length $2\pi$, and by Mugnai \cite{Mug}, who found the second term of the energy for large length. Bartels and Weyer \cite{BW} computed elastic curves confined to balls and cylinders in space.
+
+Here crossings and repeated arcs are allowed, and contact costs nothing. Let $\D$ be the closed unit disk. For $L>0$ let $\mathcal A(L)$ be the set of unit-speed curves $\gamma\in W^{2,2}(\R/L\Z;\R^2)$ with values in $\D$. Put
+\begin{equation}\label{eq:def}
+B(L)=\min_{\gamma\in\mathcal A(L)}\int_0^L|\gamma''|^2\ds,\qquad
+e_n(d)=B(2\pi n+d)-(2\pi n+d)\quad(n\ge1,\ 0\le d\le2\pi).
+\end{equation}
+The minimum is attained, since the constraints are stable under weak convergence in $W^{2,2}$. Two competitors are natural. One may take a minimiser of length $2\pi+d$, translate it inside $\D$ until it touches the unit circle, and insert $n-1$ full turns of the circle at a point of contact; this gives $e_n(d)\le e_1(d)$. Or one may run $n+1$ times around the circle of radius $(2\pi n+d)/(2\pi(n+1))\le1$; its excess is
+\begin{equation}\label{eq:Cn}
+C_n(d)=4\pi-2d+\frac{(2\pi-d)^2}{2\pi n+d}.
+\end{equation}
+A third competitor uses the wall in both directions. Call a unit-speed arc $\alpha\in W^{2,2}([0,\ell];\D)$ a \emph{reversal} if $|\alpha(0)|=|\alpha(\ell)|=1$, $\alpha'(0)=i\alpha(0)$ and $\alpha'(\ell)=-i\alpha(\ell)$. It leaves the wall counterclockwise and comes back clockwise. Let
+\begin{equation}\label{eq:A}
+A=\inf\Bigl\{\int_0^\ell(\kappa^2-1)\ds:\ \alpha\text{ a reversal of any length }\ell>0\Bigr\}.
+\end{equation}
+A closed wire can contain one reversal and one mirror-image reversal, with wall arcs in between, at total excess $2A$.
+
+\begin{theorem}\label{main}
+For every $d\in[0.1143,\,0.1158]$,
+\[
+e_2(d)=2A<\min\{e_1(d),\,C_2(d)\}.
+\]
+For these $d$, every minimiser of $B(4\pi+d)$ has turning number $0$ and consists of two reversals of excess $A$ (one of them traversed in mirror image), each with no interior contact with the wall, and two wall arcs of equal length, one clockwise and one counterclockwise.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=2.35,font=\small]
+\draw[gray!55,line width=2.6pt] (0,0) circle (1.035);
+\draw[line width=1.1pt] plot[smooth] coordinates {(0.2734,-0.9619) (0.3244,-0.9458) (0.3742,-0.9266) (0.4226,-0.9037) (0.4688,-0.8769) (0.5125,-0.8460) (0.5528,-0.8109) (0.5890,-0.7717) (0.6206,-0.7286) (0.6467,-0.6819) (0.6667,-0.6324) (0.6801,-0.5807) (0.6865,-0.5276) (0.6857,-0.4742) (0.6779,-0.4213) (0.6631,-0.3700) (0.6418,-0.3210) (0.6145,-0.2750) (0.5820,-0.2326) (0.5448,-0.1942) (0.5038,-0.1600) (0.4595,-0.1300) (0.4128,-0.1040) (0.3641,-0.0819) (0.3140,-0.0633) (0.2628,-0.0479) (0.2109,-0.0351) (0.1585,-0.0244) (0.1058,-0.0153) (0.0530,-0.0074) (-0.0000,-0.0000) (-0.0530,0.0074) (-0.1058,0.0153) (-0.1585,0.0244) (-0.2109,0.0351) (-0.2628,0.0479) (-0.3140,0.0633) (-0.3641,0.0819) (-0.4128,0.1040) (-0.4595,0.1300) (-0.5038,0.1600) (-0.5448,0.1942) (-0.5820,0.2326) (-0.6145,0.2750) (-0.6418,0.3210) (-0.6631,0.3700) (-0.6779,0.4213) (-0.6857,0.4742) (-0.6865,0.5276) (-0.6801,0.5807) (-0.6667,0.6324) (-0.6467,0.6819) (-0.6206,0.7286) (-0.5890,0.7717) (-0.5528,0.8109) (-0.5125,0.8460) (-0.4688,0.8769) (-0.4226,0.9037) (-0.3742,0.9266) (-0.3244,0.9458) (-0.2734,0.9619)};
+\draw[line width=1.1pt,dashed] plot[smooth] coordinates {(0.2822,-0.9594) (0.2305,-0.9730) (0.1780,-0.9833) (0.1250,-0.9898) (0.0716,-0.9918) (0.0182,-0.9890) (-0.0346,-0.9808) (-0.0863,-0.9670) (-0.1360,-0.9473) (-0.1829,-0.9218) (-0.2263,-0.8906) (-0.2652,-0.8540) (-0.2989,-0.8126) (-0.3268,-0.7670) (-0.3484,-0.7181) (-0.3633,-0.6668) (-0.3714,-0.6140) (-0.3729,-0.5606) (-0.3680,-0.5073) (-0.3571,-0.4550) (-0.3406,-0.4042) (-0.3193,-0.3552) (-0.2936,-0.3083) (-0.2642,-0.2636) (-0.2317,-0.2212) (-0.1967,-0.1808) (-0.1597,-0.1422) (-0.1210,-0.1052) (-0.0813,-0.0695) (-0.0408,-0.0345) (0.0000,-0.0000) (0.0408,0.0345) (0.0813,0.0695) (0.1210,0.1052) (0.1597,0.1422) (0.1967,0.1808) (0.2317,0.2212) (0.2642,0.2636) (0.2936,0.3083) (0.3193,0.3552) (0.3406,0.4042) (0.3571,0.4550) (0.3680,0.5073) (0.3729,0.5606) (0.3714,0.6140) (0.3633,0.6668) (0.3484,0.7181) (0.3268,0.7670) (0.2989,0.8126) (0.2652,0.8540) (0.2263,0.8906) (0.1829,0.9218) (0.1360,0.9473) (0.0863,0.9670) (0.0346,0.9808) (-0.0182,0.9890) (-0.0716,0.9918) (-0.1250,0.9898) (-0.1780,0.9833) (-0.2305,0.9730) (-0.2822,0.9594)};
+\draw[line width=0.9pt,densely dotted] (105.87:1) arc (105.87:-73.61:1);
+\draw[line width=0.9pt,densely dotted] (106.39:1) arc (106.39:285.87:1);
+\draw[->,line width=0.9pt] (22:1.17) arc (22:2:1.17);
+\draw[->,line width=0.9pt] (165:1.17) arc (165:185:1.17);
+\fill (0,0) circle (0.018);
+\node at (0.32,-0.62) {$\alpha_1$};
+\node at (-0.17,-0.68) {$\alpha_2$};
+\node[anchor=north] at (0,-1.16) {(a)};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=165cm,y=5.6cm,font=\small]
+\fill[gray!22] (0.1143,14.95) rectangle (0.1158,15.75);
+\draw (0.09,14.95) rectangle (0.13,15.75);
+\foreach \x in {0.09,0.10,0.11,0.12,0.13} \draw (\x,14.95) -- ++(0,-0.016) node[below] {$\x$};
+\foreach \y in {15.0,15.2,15.4,15.6} \draw (0.09,\y) -- ++(-0.0006,0) node[left] {$\y$};
+\begin{scope}
+\clip (0.09,14.95) rectangle (0.13,15.75);
+\draw[line width=1pt,dashed] plot[smooth] coordinates {(0.0900,14.8424) (0.0925,14.9501) (0.0950,15.0552) (0.0975,15.1577) (0.1000,15.2578) (0.1025,15.3557) (0.1050,15.4513) (0.1075,15.5447) (0.1100,15.6362) (0.1125,15.7257) (0.1150,15.8132) (0.1175,15.8990) (0.1200,15.9830) (0.1225,16.0653) (0.1250,16.1460) (0.1275,16.2251) (0.1300,16.3027)};
+\draw[line width=1pt,dash dot] plot coordinates {(0.0900,15.4169) (0.0925,15.4089) (0.0950,15.4008) (0.0975,15.3928) (0.1000,15.3847) (0.1025,15.3767) (0.1050,15.3687) (0.1075,15.3606) (0.1100,15.3526) (0.1125,15.3446) (0.1150,15.3366) (0.1175,15.3285) (0.1200,15.3205) (0.1225,15.3125) (0.1250,15.3045) (0.1275,15.2965) (0.1300,15.2885)};
+\draw[line width=1.4pt] (0.09,15.31515) -- (0.13,15.31515);
+\end{scope}
+\node[anchor=east] at (0.1078,15.62) {one dimple};
+\node[anchor=south west] at (0.0905,15.415) {$C_2(d)$};
+\node[anchor=north] at (0.1245,15.29) {$2A$};
+\node at (0.11,14.835) {$d$};
+\node[rotate=90] at (0.0815,15.35) {excess energy};
+\node[anchor=north] at (0.11,14.80) {(b)};
+\end{tikzpicture}
+\caption{(a) The minimiser for $n=2$ and $d=0.115$: two reversals $\alpha_1$ (solid) and $\alpha_2$ (dashed), and two wall arcs (dotted) with the directions of travel shown. The wall is grey. (b) Excess energies near $d=0.115$. The dashed curve is the computed excess of a curve of length $2\pi+d$ with a single free dimple; where this curve lies in the disk, which we checked numerically only, it bounds $e_1(d)$ from above. The shaded band is the interval of Theorem~\ref{main}. Both panels were drawn from floating-point values and are not used in the proof.}
+\label{fig}
+\end{figure}
+
+\begin{corollary}\label{cor}
+The formula $e_n(d)=\min\{e_1(d),C_n(d)\}$, which Soga \cite{Soga} proved for all $n\ge3$ and $0\le d\le2\pi$, is false for $n=2$.
+\end{corollary}
+
+\paragraph{Relation to earlier work.} The problem in this form was posed by Zhang and Cui \cite{ZC}, who asked whether $\lim_n e_n(d)=\min\{e_1(d),2(2\pi-d)\}$. This was proved by Qian \cite{Qian} and by Soga \cite{Soga}. We do not claim this limit. Soga also proved
+\begin{equation}\label{eq:soga}
+e_2(d)=\min\{e_1(d),C_2(d),2A\},\qquad e_n(d)=\min\{e_1(d),C_n(d)\}\quad(n\ge3),
+\end{equation}
+but explicitly made no claim that the entry $2A$ is ever strictly the smallest. Theorem~\ref{main} settles this point. The reversal problem \eqref{eq:A} answers a question about the interior connector raised in \cite[Section~6]{Mug} and was solved by Zhang and Cui \cite[Sections 10--17]{ZC}. They proved that $A$ is attained, that the end curvatures of an optimal free reversal are $1$ and $-1$, that this arc is unique up to rigid motions, and that $7.657576826899<A<7.657576826901$. Lemma~\ref{lem:rev} below re-derives the facts we need, with weaker numerical bounds that suffice, so that the present proof does not depend on \cite{ZC,Qian,Soga}. The excess identity, the use of contacts of opposite sign and the analysis of free elasticae by a common multiplier also appear in these works. What is new here is the strict inequality in Theorem~\ref{main}, and in its proof the lower bound for a dimple in terms of the length it stores (Proposition~\ref{prop:dimple}). We have not found it in the literature. The works \cite{ZC,Qian,Soga} are public notes that, to our knowledge, have not been refereed.
+
+\paragraph{Idea of the proof.} The upper bound $e_2\le2A$ comes from an explicit closed curve, and $2A<C_2(d)$ is a numerical comparison. For the lower bound there are two cases. If a closed curve touches the wall in both directions, it contains two reversals and costs at least $2A$. For length $2\pi+d$ equality is impossible, because two optimal reversals together are longer than $2\pi+0.1158$. If the curve touches the wall in one direction only, then it consists of wall arcs and free excursions, and all excursions share one Lagrange multiplier $\lambda$. When $\lambda>1$, some excursion costs more than $2A$. When $\lambda\le1$, every excursion is a symmetric dimple. A dimple that stores the length $\delta>0$ costs more than $31.6\,\delta^{1/3}$, or more than $2A$ outright. The function $\delta^{1/3}$ is subadditive, so splitting the length $d$ over several dimples does not help, and $31.6\,d^{1/3}>2A$ for $d\ge0.1143$.
+
+\paragraph{Limits.} The interval in Theorem~\ref{main} is where our estimates close; it is not optimal. Floating-point computation (Section~\ref{sec:num}) suggests that $2A$ is strictly smallest for $d$ between about $0.1015$ and $0.1217$. The upper end is the solution of $C_2(d)=2A$. The lower end rests on the assumption that a single dimple is optimal for $e_1$ there, which we do not prove. The curves here may cross themselves, so nothing is claimed for embedded wires.
+
+\section{Preliminaries}\label{sec:pre}
+
+We identify $\R^2$ with $\mathbb C$. For a unit-speed curve let $T=\gamma'$, $N=iT$ and $\gamma''=\kappa N$. For an arc $I$ write $\ell(I)$ for its length, $E(I)=\int_I\kappa^2\ds$ and $e(I)=E(I)-\ell(I)$. Let $a\times b$ be the planar cross product, and put $p=\gamma\cdot T$, $h=\gamma\times T$. Then $p^2+h^2=|\gamma|^2\le1$ and $p'=1-\kappa h$.
+
+If $|\gamma(s)|=1$ at an interior point of an arc, or at any point of a closed curve, then $p(s)=0$ and $\gamma'(s)=\pm i\gamma(s)$. We write $C_+$ and $C_-$ for the sets of contact points with the sign $+$ and $-$. At an endpoint of a reversal the sign is part of the definition.
+
+\begin{lemma}\label{lem:id}
+If $p=0$ at both ends of an arc $I$, then
+\[
+e(I)=\int_I(\kappa-h)^2\ds+\int_I(1-h^2)\ds\ \ge0,
+\]
+with equality only if $I$ lies on the unit circle. The same holds for closed curves.
+\end{lemma}
+\begin{proof}
+Integrating $p'=1-\kappa h$ gives $\int_I\kappa h\ds=\ell(I)$. Expand the square. If $e(I)=0$ then $h^2=1$ on $I$, hence $|\gamma|=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:turn}
+Let $\gamma\in\mathcal A(2\pi n+d)$ with $0<d<2\pi$ have turning number $w=\frac1{2\pi}\int\kappa\ds$. If $|w|\ge n+1$, then $e(\gamma)\ge C_n(d)$.
+\end{lemma}
+\begin{proof}
+With $L=2\pi n+d$ the Cauchy--Schwarz inequality gives $E(\gamma)\ge(2\pi w)^2/L\ge(L+2\pi-d)^2/L$, and $(L+2\pi-d)^2/L-L=C_n(d)$.
+\end{proof}
+
+\paragraph{Free elasticae.} On an open arc in the interior of $\D$, a critical point of $E+\lambda\ell$ is smooth and satisfies
+\begin{equation}\label{eq:el}
+2\kappa''+\kappa^3-\lambda\kappa=0 .
+\end{equation}
+Differentiation shows that
+\begin{equation}\label{eq:cons}
+\mathbf F=2\kappa'N+(\kappa^2-\lambda)T,\qquad M=2\kappa-\gamma\times\mathbf F
+\end{equation}
+are constant on the arc. For a curve that is only known to be in $W^{2,2}$ the criticality condition reads
+\[
+\int\bigl(2\gamma''\cdot\eta''+(\lambda-3|\gamma''|^2)\,\gamma'\cdot\eta'\bigr)\ds=0\qquad\text{for all }\eta\in C_c^\infty ,
+\]
+so $2\gamma'''+(3|\gamma''|^2-\lambda)\gamma'$ is a constant vector in the sense of distributions on each arc. Hence $\gamma'''\in L^1$, so $\gamma''$ is continuous, then $\gamma'''$ is continuous, and by induction $\gamma$ is smooth. By the Frenet equations the constant vector is $\mathbf F$, and \eqref{eq:el} is the normal component of $\mathbf F'=0$. In particular $4\kappa'^2+(\kappa^2-\lambda)^2=F^2$ with $F=|\mathbf F|$. Hence $\kappa$ and $\kappa'$ are bounded, by \eqref{eq:el} so is $\kappa''$, and therefore $\kappa$ and $\kappa'$ have limits at the ends. If $F>0$ we rotate so that $\mathbf F=(0,F)$. With $\gamma=(x,y)$ this gives
+\begin{equation}\label{eq:xy}
+Fx=2\kappa-M,\qquad Fx'=2\kappa',\qquad Fy'=\kappa^2-\lambda .
+\end{equation}
+At an end in $C_\pm$ we have $T=\pm(-y,x)$, so the last two equations become
+\begin{equation}\label{eq:ends}
+\pm Fx=\kappa^2-\lambda,\qquad \mp Fy=2\kappa' .
+\end{equation}
+
+\paragraph{Elliptic integrals.} For $k\in(0,1)$ let $F(\phi,k)$ and $E(\phi,k)$ be the incomplete elliptic integrals of the first and second kind with modulus $k$, let $K=K(k)$ and $E=E(k)$ be the complete ones, and put $\Delta(\phi)=\sqrt{1-k^2\sin^2\phi}$. When an amplitude $\phi_0$ is given, write $F_0=F(\phi_0,k)$, $E_0=E(\phi_0,k)$, $\Delta_0=\Delta(\phi_0)$, and
+\begin{equation}\label{eq:J}
+J=E-(1-k^2)K=k^2\!\int_0^{\pi/2}\!\frac{\cos^2t}{\Delta(t)}\,dt,\qquad J_0=E_0-(1-k^2)F_0=k^2\!\int_0^{\phi_0}\!\frac{\cos^2t}{\Delta(t)}\,dt .
+\end{equation}
+The letters $F$ and $E$ without an argument in \eqref{eq:xy} and in $E(I)$ keep their earlier meaning; no confusion should arise. We also use
+\begin{equation}\label{eq:EK}
+E-\tfrac12K=\int_0^{\pi/2}\frac{\frac12-k^2\sin^2t}{\Delta(t)}\,dt ,\qquad
+E_0-\tfrac12F_0=\int_0^{\phi_0}\frac{\frac12-k^2\sin^2t}{\Delta(t)}\,dt .
+\end{equation}
+For every $t\in(0,\frac\pi2]$ the integrand is strictly decreasing in $k$. Let $k_8$ be the zero of $2E-K$; then $0.908<k_8<0.942$, and $2E-K$ is positive for $k<k_8$ and negative for $k>k_8$.
+
+\paragraph{Interval certificates.} Some inequalities between elliptic integrals are proved by a program in outward-rounded interval arithmetic. They are marked (I1)--(I5) where they are used, and Section~\ref{sec:int} describes the program.
+
+\section{The optimal reversal}\label{sec:rev}
+
+\begin{lemma}\label{lem:rev}
+\begin{enumerate}
+\item The infimum $A$ is attained, and $A\le3\pi$. Every reversal of excess $A$ consists of a reversal of excess $A$ without interior contact points, possibly preceded and followed by arcs of the unit circle.
+\item Let $\alpha$ be a reversal of excess $A$ without interior contact points. Then $\lambda=-1$, its curvature is $1$ at the start and $-1$ at the end, its endpoints are antipodal, $\int_\alpha\kappa\ds=0$, and it is unique up to rotations about the origin. Moreover
+\[
+2\ell(\alpha)\in[6.41482,\,6.41812],\qquad 2A\in[15.29794,\,15.33378].
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of (1)]
+Two semicircles of radius $\frac12$ along a diameter, with opposite curvature, form a reversal of length $\pi$ and energy $4\pi$. So $A\le3\pi$.
+
+\emph{Penalised minimisers.} Let $0<\eps\le\frac1{50}$ and minimise $e(\alpha)+\eps\ell(\alpha)$ over all reversals. The infimum is at most $3\pi+\eps\pi$. By Lemma~\ref{lem:id}, $e\ge0$, so $\ell$ is bounded along a minimising sequence, and then so is $E$. Lengths stay away from $0$ because, for every reversal,
+\begin{equation}\label{eq:short}
+2-\ell\le|\alpha(\ell)+\alpha(0)|=|T(\ell)-T(0)|\le\int_\alpha|\kappa|\ds\le\sqrt{\ell E(\alpha)} .
+\end{equation}
+Rescaling to a fixed interval and passing to a weak limit in $W^{2,2}$ gives a minimiser $\beta_\eps$. It has no interior contact point. Indeed, if $\beta_\eps(s_0)\in C_+$ with $s_0$ interior, then the piece on $[0,s_0]$ has $e\ge0$ by Lemma~\ref{lem:id}, and removing it leaves a reversal whose penalised cost is smaller by at least $\eps s_0$. If $\beta_\eps(s_0)\in C_-$, remove the piece after $s_0$.
+
+So $\beta_\eps$ is a free elastica with $\lambda=-(1-\eps)$, since its length is free. Then $F>0$, because $\kappa^2-\lambda>0$. We claim that
+\begin{equation}\label{eq:lenbound}
+\ell(\beta_\eps)\le200 .
+\end{equation}
+Let $\kappa_0$ and $\kappa_1$ be the initial and final curvatures. By \eqref{eq:xy} and \eqref{eq:ends}, $\kappa_0^2-\lambda=2\kappa_0-M$ and $-(\kappa_1^2-\lambda)=2\kappa_1-M$, that is,
+\begin{equation}\label{eq:endM}
+(\kappa_0-1)^2=1+\lambda-M,\qquad(\kappa_1+1)^2=1+\lambda+M .
+\end{equation}
+The sum of the two squares is $2(1+\lambda)=2\eps\le\frac1{25}$. Hence $\kappa_0\in[0.8,1.2]$ and $\kappa_1\in[-1.2,-0.8]$. Since $\kappa$ changes sign and $\lambda<0$, we have $\kappa=ck\cn(\tfrac c2(s-s_1),k)$ with $F=c^2/2$ and $k^2=\frac12(1+\lambda/F)<\frac12$. (Here $k>0$, because $F\ge\kappa_0^2-\lambda>-\lambda$.) Suppose that $c\ge14$. Then $F\ge98$, and where $|\kappa|\le1.2$ we have $|\kappa'|\ge\frac12\sqrt{98^2-2.44^2}>48$.
+
+If $\kappa'$ has no zero on $\beta_\eps$, then $\kappa$ decreases from at most $1.2$ to at least $-1.2$. So $\ell\le2.4/48=0.05$ and $\int|\kappa|\ds\le0.06$, against \eqref{eq:short}.
+
+If $\kappa'$ has a zero, consider the zeros of $\kappa$ and of $\kappa'$ on $\beta_\eps$. They alternate, and both kinds occur, so $\beta_\eps$ contains at least one full quarter period between neighbouring zeros. A quarter period has excess $2cJ-2K/c$. Here $k^2\ge\frac12(1-\frac1{98})>0.4948$, so $J\ge\frac\pi4k^2>0.3886$, and $K\le K(1/\sqrt2)<1.8541$. The excess of a quarter period is therefore at least $28\cdot0.3886-0.265>10.6$. What remains of $\beta_\eps$ outside the full quarter periods is one piece at each end, on which $\kappa$ is monotone and has no sign change. Such a piece has negative contributions to $e$ only where $|\kappa|<1$, which lasts at most $1/48$. Thus $e(\beta_\eps)>10.6-\frac1{24}>10.5$. But $e(\beta_\eps)\le3\pi+\eps\pi<9.5$, a contradiction. Hence $c<14$ and $F<98$. Finally \eqref{eq:xy} and $|y|\le1$ give $(1-\eps)\ell\le\int(\kappa^2-\lambda)\ds\le2F<196$, which proves \eqref{eq:lenbound}.
+
+\emph{Passage to the limit.} By \eqref{eq:lenbound}, $E(\beta_\eps)=e(\beta_\eps)+\ell(\beta_\eps)\le9.5+200$. So by \eqref{eq:short} the lengths of $\beta_\eps$ stay in a compact subset of $(0,\infty)$. A weak limit $\beta$ as $\eps\to0$ is a reversal. For every fixed reversal $\alpha$ it satisfies $e(\beta)\le\liminf(e(\beta_\eps)+\eps\ell(\beta_\eps))\le e(\alpha)$. So $e(\beta)=A$.
+
+\emph{Trimming.} Let $\alpha$ be any reversal of excess $A$. Take the first contact point in $C_-$ (counting the endpoint), and then the last contact point in $C_+$ before it (counting the starting point). The arc between them is a reversal without interior contact points, so its excess is at least $A$. The two discarded pieces have $p=0$ at their ends, so their excess is nonnegative. All three relations are therefore equalities, and by Lemma~\ref{lem:id} the discarded pieces lie on the unit circle. (First and last contact points exist because $C_\pm$ are closed and disjoint.)
+\end{proof}
+
+\begin{proof}[Proof of (2)]
+Length is free, so $\lambda=-1$ and $F>0$. Now \eqref{eq:endM} with $\lambda=-1$ reads $(\kappa_0-1)^2=-M$ and $(\kappa_1+1)^2=M$. Hence $M=0$, $\kappa_0=1$ and $\kappa_1=-1$. By \eqref{eq:xy} the endpoints have $x(0)=2/F=-x(\ell)$. Since $Fy'=\kappa^2+1>0$, the ordinates are not equal, so $(y(0),y(\ell))=(-\sin\vartheta,\sin\vartheta)$ with $\cos\vartheta=2/F$ and $\sin\vartheta>0$. The endpoints are antipodal.
+
+As $\lambda<0$, the curvature is $\kappa=ck\cn(\frac c2(s-s_1),k)$ with
+\[
+c^2=\frac2{1-2k^2},\qquad F=\frac1{1-2k^2},\qquad\cos\vartheta=2(1-2k^2),\qquad k\in\bigl[\tfrac12,\tfrac1{\sqrt2}\bigr).
+\]
+By \eqref{eq:ends}, $\kappa'(0)=\kappa'(\ell)=\frac F2\sin\vartheta>0$. Let $\phi_0\in(0,\frac\pi2)$ satisfy $ck\cos\phi_0=1$. The argument of $\cn$ then runs from $-F_0$ to $(4m-2)K+F_0$ for an integer $m\ge1$. This range is symmetric about a zero of $\cn$, so $\kappa$ is odd about the midpoint of the arc and $\int\kappa\ds=0$. Since $y'=2\dn^2-1$, integration gives
+\begin{equation}\label{eq:Gm}
+\ell=\frac4c\bigl((2m-1)K+F_0\bigr),\qquad
+G_m(k):=\frac4c\Bigl((2m-1)\bigl(E-\tfrac12K\bigr)+E_0-\tfrac12F_0\Bigr)-\sin\vartheta=0,
+\end{equation}
+where the second equation says that $y(\ell)-y(0)=2\sin\vartheta$. From $E(\alpha)+\ell=\int(\kappa^2+1)\ds=2F\sin\vartheta$ we get
+\begin{equation}\label{eq:Atan}
+A=4\tan\vartheta-2\ell .
+\end{equation}
+
+\emph{Case $m=1$.} The program certifies
+\begin{equation}\tag{I1}\label{I1}
+G_1>0\text{ on }[0.5,\,0.65695],\qquad G_1<0\text{ on }[0.65705,\,1/\sqrt2),
+\end{equation}
+so $k\in[0.65695,0.65705]$. Evaluating \eqref{eq:Gm} and \eqref{eq:Atan} on this interval gives the two enclosures in the lemma.
+
+The root of $G_1$ in this interval is unique. To see this, put $h=1-2k^2$, $z=\cos\phi_0=1/(ck)$ and $R_1=\frac12(2E-K)+E_0-\frac12F_0$, so that $G_1=4R_1/c-\sin\vartheta$, and let a prime denote $d/dk$. On the interval, $h\in(0.136,0.137)$, $z\in(0.39,0.41)$ and $c'/c=2k/h>9$. Also $0<\phi_0'=z(c'/c+1/k)/\sqrt{1-z^2}<6$. The integrand in \eqref{eq:EK} is at most $\frac12$ and does not increase with $k$, so $R_1'\le\frac12\phi_0'<3$. Finally $E_0-\frac12F_0\ge0$ gives $R_1\ge(E-\frac12K)|_{k=1/\sqrt2}$. For $k^2=\frac12$ we have $E-\frac12K=\frac12\int_0^{\pi/2}\cos^2t\,\Delta^{-1}dt$ and $\Delta^{-1}\ge1+\frac14\sin^2t+\frac3{32}\sin^4t$, so $R_1\ge\frac\pi8\bigl(1+\frac1{16}+\frac3{256}\bigr)>0.42$. Hence $c\,(R_1/c)'=R_1'-R_1c'/c<3-0.42\cdot9<0$. As $\sin\vartheta=\sqrt{1-4h^2}$ increases with $k$, $G_1$ is strictly decreasing on the interval.
+
+\emph{Case $m\ge2$.} Since $E-\frac12K>0$ for $k\le1/\sqrt2$, we have $G_m>G_1$. So $G_m(k)=0$ forces $G_1(k)<0$, hence $k>0.65695$. As $E_0-\frac12F_0\ge0$ and $\sin\vartheta\le1$, $G_m(k)=0$ also gives
+\[
+c\ge4(2m-1)\bigl(E-\tfrac12K\bigr)\ge c_{\min}:=12\bigl(E-\tfrac12K\bigr)\big|_{k=1/\sqrt2}>5.07 .
+\]
+The energy is $4c((2m-1)J+J_0)$. Using $J_0\ge0$, $F_0\le K\le\frac13(2m-1)K$ and the monotonicity of $J$ and $K$ in $k$, we find
+\[
+e(\alpha)\ge4(2m-1)\Bigl(cJ-\frac{4K}{3c}\Bigr)\ge12\Bigl(c_{\min}J(0.65695)-\frac{4K(1/\sqrt2)}{3c_{\min}}\Bigr)>16.07>3\pi ,
+\]
+which contradicts $e(\alpha)=A\le3\pi$. The value $16.07$ is part of the certificate \eqref{I1}.
+
+So $m=1$ and $k$ is the unique root of $G_1$. This fixes $c$, $\ell$ and the function $\kappa$, hence $\alpha$ up to orientation-preserving rigid motions. The endpoints of $\alpha$ are antipodal, so the origin is their midpoint, and only rotations about the origin remain.
+\end{proof}
+
+From now on $\Lstar^-:=3.20741$. By Lemma~\ref{lem:rev} no reversal of length less than $\Lstar^-$ has excess $A$.
+
+\begin{lemma}\label{lem:comp}
+If $4\pi+d\ge6.41812$, then $e_2(d)\le2A$.
+\end{lemma}
+\begin{proof}
+Let $\alpha$ be as in Lemma~\ref{lem:rev}(2), placed so that it runs from the polar angle $-\vartheta$ to $\pi-\vartheta$. Put $q=\frac12(4\pi+d)-\ell(\alpha)\ge0$. Follow $\alpha$ by the clockwise wall arc of length $q$, which ends at the angle $\pi-\vartheta-q$. The mirror image $\bar\alpha$ of $\alpha$ in the $x$-axis starts at the angle $\vartheta$, moving clockwise, and ends at $\pi+\vartheta$, moving counterclockwise. Rotate it by $\pi-2\vartheta-q$. It then runs from $\pi-\vartheta-q$ to $2\pi-\vartheta-q$. Close the curve by the counterclockwise wall arc of length $q$, which ends at $2\pi-\vartheta$. Position and tangent match at all four junctions, the length is $4\pi+d$, and the excess is $2A$.
+\end{proof}
+
+\begin{lemma}\label{lem:both}
+Let $\gamma$ be a closed curve in $\D$ with $C_+\ne\emptyset$ and $C_-\neq\emptyset$. Then $e(\gamma)\ge2A$. If in addition the length of $\gamma$ is less than $6.41482$, then $e(\gamma)>2A$.
+\end{lemma}
+\begin{proof}
+Cut $\gamma$ at a point of $C_+$ and at a point of $C_-$. One of the two arcs is a reversal, and the other becomes one after reflection in a line through the origin. Reflection does not change $e$. This proves the first claim. In the second case one of the arcs is shorter than $\Lstar^-$, so its excess is strictly larger than $A$.
+\end{proof}
+
+\section{Curves with contacts of one sign}\label{sec:one}
+
+In this section $\gamma$ is a minimiser of $B(L)$ with $L=2\pi n+d$, $n\in\{1,2\}$, $0<d<2\pi$, and we assume $C_+\ne\emptyset$ and $C_-=\emptyset$. Since $L$ is not a multiple of $2\pi$, the open set $U=(\R/L\Z)\setminus C_+$ is not empty. Its components are called \emph{excursions}. Each one is an open interval whose ends lie in $C_+$; if there is a single contact point, both ends are this point.
+
+\begin{lemma}\label{lem:el}
+There is one number $\lambda$ such that \eqref{eq:el} holds on every excursion. On each excursion $I=(a,b)$ one has $e(I)>0$, and the one-sided limits satisfy $\kappa(a^+)\ge1$ and $\kappa(b^-)\ge1$.
+\end{lemma}
+\begin{proof}
+An excursion is not a straight segment, since a line tangent to the unit circle leaves $\D$. So there is $\eta_0\in C_c^\infty(U;\R^2)$ with nonzero first variation of length. For $\eta\in C_c^\infty(U;\R^2)$ choose $\tau$ so that $\eta-\tau\eta_0$ has zero first variation of length, and correct the length to second order by a multiple of $\eta_0$, using the implicit function theorem. The varied curves stay in $\D$ and are admissible after reparametrisation. Hence $\delta E(\eta)=\tau\,\delta E(\eta_0)$, which means $\delta E+\lambda\,\delta\ell=0$ on $C_c^\infty(U)$ with $\lambda=-\delta E(\eta_0)/\delta\ell(\eta_0)$. By the regularity argument in Section~\ref{sec:pre}, $\gamma$ is smooth on $U$ and \eqref{eq:el} holds on every excursion with this $\lambda$.
+
+By Lemma~\ref{lem:id}, $e(I)>0$, because $I$ does not lie on the circle. Put $u=\frac12(1-|\gamma|^2)$. Then $u>0$ on $I$, $u(a)=u'(a)=0$ and $u''(a^+)=\kappa(a^+)h(a)-1=\kappa(a^+)-1$, so $\kappa(a^+)\ge1$. The other end is similar.
+\end{proof}
+
+Let $I=(a,b)$ be an excursion. If $F=0$, then $\kappa$ is constant with $\kappa^2=\lambda$ and $\kappa\ge1$. The value $1$ is excluded, as $I$ would lie on the unit circle. So $\lambda>1$ and $\int_I(\kappa-1)\ds>0$.
+
+Let $F>0$. By \eqref{eq:xy} and \eqref{eq:ends}, $\kappa^2-\lambda=2\kappa-M$ at both ends, so $(\kappa-1)^2=1+\lambda-M$ there. Both end values are at least $1$, so they agree:
+\begin{equation}\label{eq:sym}
+\kappa(a^+)=\kappa(b^-)=\kappa_0\ge1,\qquad x(a)=x(b)=\cos\vartheta,\qquad y(b)=\pm y(a),\qquad |y(a)|=\sin\vartheta,
+\end{equation}
+with $\vartheta\in[0,\pi]$. Integrating $Fy'=\kappa^2-\lambda$ gives
+\begin{equation}\label{eq:EI}
+e(I)=(\lambda-1)\ell(I)+F\,(y(b)-y(a)).
+\end{equation}
+From $(\kappa_0^2-\lambda)^2\le F^2$ and $\kappa_0>0$ we get $\lambda>-F$. The solution of \eqref{eq:el} is of the form $c\dn$ if $\lambda>F$, $c\sech$ if $\lambda=F$, and $ck\cn$ if $-F<\lambda<F$.
+
+\subsection{Curvature of the form \texorpdfstring{$\dn$}{dn} or \texorpdfstring{$\sech$}{sech}}
+
+\begin{lemma}\label{lem:dn}
+Let $\lambda\ge F>0$. Then $\lambda>1$ and $\int_I(\kappa-1)\ds>0$.
+\end{lemma}
+\begin{proof}
+Write $\kappa=c\dn(u,k)$, $u=\frac c2(s-s_0)$, $k\in(0,1]$, where $k=1$ is the $\sech$ case. Then $\lambda=c^2(1-\frac12k^2)$ and $F=\frac12c^2k^2$. With $\phi=\am u$,
+\begin{equation}\label{eq:dnvar}
+ds=\frac2c\,\frac{d\phi}{\Delta(\phi)},\qquad\kappa\ds=2\,d\phi,\qquad y'=\frac{\kappa^2-\lambda}F=\cos2\phi .
+\end{equation}
+Let $k<1$. Over one period, $\phi$ increases by $\pi$ and $y$ changes by $\frac4c\int_0^{\pi/2}\cos2\phi\,\Delta^{-1}d\phi<0$, because $\Delta^{-1}$ is strictly increasing on $[0,\frac\pi2]$ and $\cos2\phi$ is odd about $\frac\pi4$.
+
+\emph{$y(b)=y(a)$ is impossible.} In this case $\kappa'(a)=\kappa'(b)$ by \eqref{eq:ends}. So $I$ consists of a positive number of full periods, over which $y$ decreases. For $k=1$ the solution does not return to the same pair $(\kappa,\kappa')$.
+
+So $y(b)=-y(a)\ne0$. By \eqref{eq:sym} and \eqref{eq:dnvar}, $\cos\vartheta=\cos2\phi_0$ with $\kappa_0=c\Delta(\phi_0)$ and $\phi_0=\frac\vartheta2\in(0,\frac\pi2)$.
+
+\emph{$y(a)<0$ is impossible.} Here $\kappa'(a)>0$ by \eqref{eq:ends}. If $I$ contained a full period, then after one period the curve would have the abscissa $x(a)$ and an ordinate below $y(a)<0$. This is outside $\D$, and also impossible at $b$, where $y(b)>0$. So $\phi$ runs from $-\phi_0$ to $\phi_0$, and
+\begin{equation}\label{eq:dnup}
+\sin2\phi_0=\frac2c\int_0^{\phi_0}\frac{\cos2\phi}{\Delta(\phi)}\,d\phi .
+\end{equation}
+If $\phi_0\le\frac\pi4$, then $\Delta(\phi)^{-1}<\Delta(\phi_0)^{-1}=c/\kappa_0\le c$ on $[0,\phi_0)$, and the right side of \eqref{eq:dnup} is less than $2\int_0^{\phi_0}\cos2\phi\,d\phi=\sin2\phi_0$. If $\phi_0>\frac\pi4$, then $\lambda>\kappa_0^2\ge1$ because $\cos2\phi_0<0$. As $\Delta^{-1}$ is increasing and $\cos2\phi$ changes sign from $+$ to $-$ at $\frac\pi4$, the right side is less than $\frac2{c\Delta(\pi/4)}\cdot\frac12\sin2\phi_0=\lambda^{-1/2}\sin2\phi_0<\sin2\phi_0$. Both cases are contradictory.
+
+\emph{$y(a)>0$.} By \eqref{eq:EI}, $0<e(I)=(\lambda-1)\ell(I)-2F\sin\vartheta$, so $\lambda>1$. Now $\kappa'(a)<0$. For $k=1$ the curvature would keep decreasing and could not return to $\kappa_0$. So $k<1$, and $\phi$ runs from $\phi_0$ to $(m+1)\pi-\phi_0$ with an integer $m\ge0$. Put
+\[
+S=\int_0^{\pi/2}\frac{-\cos2\phi}{\Delta}\,d\phi>0,\qquad S_0=\int_{\phi_0}^{\pi/2}\frac{-\cos2\phi}{\Delta}\,d\phi,\qquad R_0=\int_{\phi_0}^{\pi/2}\frac{d\phi}{\Delta},\qquad \omega=\frac\pi2-\phi_0 .
+\]
+Then $c\,\sin2\phi_0=2(mS+S_0)$ and $\ell(I)=\frac4c(mK+R_0)$. The functions $\Delta^{-1}$ and $-\cos2\phi$ are both strictly increasing on $[\phi_0,\frac\pi2]$, and $\int_{\phi_0}^{\pi/2}(-\cos2\phi)\,d\phi=\frac12\sin2\phi_0$. Chebyshev's integral inequality gives
+\[
+\frac{R_0}\omega<\frac{2S_0}{\sin2\phi_0}\le c .
+\]
+The mean of $\Delta^{-1}$ over $[0,\frac\pi2]$ is smaller than its mean over $[\phi_0,\frac\pi2]$, so also $\frac{2K}\pi<c$. Therefore
+\[
+\ell(I)<4\Bigl(\frac{m\pi}2+\omega\Bigr)=2\bigl((m+1)\pi-2\phi_0\bigr)=\int_I\kappa\ds. \qedhere
+\]
+\end{proof}
+
+\subsection{Curvature of the form \texorpdfstring{$\cn$}{cn}}
+
+Let $-F<\lambda<F$. Then $\kappa=ck\cn(u,k)$ with $u=\frac c2(s-s_1)$, $k\in(0,1)$, and
+\begin{equation}\label{eq:cnpar}
+\lambda=\tfrac12c^2(2k^2-1),\qquad F=\tfrac12c^2,\qquad y'=2\dn^2(u,k)-1=1-2k^2\sin^2\phi,\qquad\phi=\am u .
+\end{equation}
+One full period has length $8K/c$. Over it, $y$ increases by $\frac8c(2E-K)$, and $x$ has the range $8k/c$.
+
+\begin{lemma}\label{lem:cn}
+One of the following holds.
+\begin{enumerate}
+\item[\textup{(a)}] $y(b)=y(a)$. Then $k=k_8$, $I$ consists of $N\ge1$ full periods, $c\ge4k$ and $\lambda>4$.
+\item[\textup{(b)}] $y(a)=-\sin\vartheta<0<y(b)$. Then, with some $\phi_0\in(0,\frac\pi2)$ and an integer $N\ge1$,
+\begin{gather}
+\kappa_0=ck\cos\phi_0,\qquad\cos\vartheta=1-2k^2\sin^2\phi_0,\qquad\sin\vartheta=2k\sin\phi_0\,\Delta_0,\label{eq:cn1}\\
+c=\frac{2}{k\sin\phi_0\,\Delta_0}\Bigl(N(2E-K)+E_0-\tfrac12F_0\Bigr),\label{eq:cn2}\\
+\ell(I)=\tfrac4c(2NK+F_0),\qquad E(I)=4c(2NJ+J_0),\qquad\int_I\kappa\ds=2\vartheta=4\arcsin(k\sin\phi_0).\label{eq:cn3}
+\end{gather}
+Moreover $k\le k_8$.
+\item[\textup{(c)}] $y(a)=\sin\vartheta>0>y(b)$. Then $\lambda>1$, \eqref{eq:cn1} holds, and with an integer $N\ge1$
+\begin{gather}
+c=\frac{2}{k\sin\phi_0\,\Delta_0}\Bigl(E_0-\tfrac12F_0-N(2E-K)\Bigr),\label{eq:cn4}\\
+\ell(I)=\tfrac4c(2NK-F_0),\qquad E(I)=4c(2NJ-J_0).\label{eq:cn5}
+\end{gather}
+If $N\ge2$, then $k>k_8$.
+\end{enumerate}
+In cases \textup{(b)} and \textup{(c)},
+\begin{equation}\label{eq:cmin}
+c\ge\frac{2k(1+\cos\phi_0)}{1-k^2\sin^2\phi_0}\ge\min\Bigl\{4k,\frac{2k}{1-k^2}\Bigr\},
+\end{equation}
+and the minimum is $4k$ when $k\ge1/\sqrt2$.
+\end{lemma}
+\begin{proof}
+(a) By \eqref{eq:ends}, $\kappa'(a)=\kappa'(b)$, so $I$ consists of full periods, and $y(b)=y(a)$ forces $2E-K=0$. The range of $x$ is at most $2$, so $c\ge4k$. As $k_8>0.908$, $\lambda\ge8k_8^2(2k_8^2-1)>4$.
+
+(b), (c) By \eqref{eq:ends}, $2\kappa'(a)=-Fy(a)$ and $\kappa'(b)=-\kappa'(a)\ne0$. Since $\kappa_0>0$, there is $\phi_0\in(0,\frac\pi2)$ with $\kappa_0=ck\cos\phi_0$, and \eqref{eq:cn1} follows from $\cos\vartheta=(\kappa_0^2-\lambda)/F$.
+
+In case (b), $\kappa'(a)>0$, so $u$ runs from $-F_0$ to $4NK+F_0$ with an integer $N\ge0$. In case (c) it runs from $F_0$ to $4NK-F_0$ with $N\ge1$. The formulas for $\ell$ and $E$ follow by integration, and \eqref{eq:cn2}, \eqref{eq:cn4} state that $y(b)-y(a)=-2y(a)$. For the turning in (b), the full periods contribute nothing to $\int\kappa\ds$, and $2k\int_0^{F_0}\cn=2\arcsin(k\sin\phi_0)=\vartheta$.
+
+\emph{$N=0$ is impossible in \textup{(b)}.} A direct computation gives
+\[
+\frac d{d\phi}\bigl(\tan\phi\,\Delta(\phi)\bigr)-\frac{1-2k^2\sin^2\phi}{\Delta(\phi)}=\tan^2\!\phi\;\Delta(\phi)>0 .
+\]
+For $N=0$, \eqref{eq:cn2} reads $ck\sin\phi_0\Delta_0=\int_0^{\phi_0}(1-2k^2\sin^2\phi)\Delta^{-1}d\phi$, which is less than $\tan\phi_0\,\Delta_0$. Thus $\kappa_0=ck\cos\phi_0<1$, a contradiction.
+
+\emph{Range of $k$.} In (b), if $k>k_8$, then after one full period (which $I$ contains in its interior) the abscissa is $x(a)$ and the ordinate is below $y(a)<0$, outside $\D$. In (c) with $N\ge2$ and $k\le k_8$, after one full period, at an interior point of $I$, the abscissa is $x(a)$ and the ordinate is at least $y(a)>0$. So this point is on or outside the unit circle, which is impossible. In (c), $\lambda>1$ follows from \eqref{eq:EI} and $e(I)>0$.
+
+\emph{Proof of \eqref{eq:cmin}.} In both cases $I$ contains a point where $\kappa=-ck$. There $x=\cos\vartheta-\frac{4k}c(1+\cos\phi_0)\ge-1$, and $1+\cos\vartheta=2(1-k^2\sin^2\phi_0)$. This is the first inequality. With $t=\cos\phi_0$ the middle term is $2k(1+t)/(1-k^2+k^2t^2)$. The sign of its derivative in $t$ is that of $1-k^2(1+t)^2$, which changes at most once, from $+$ to $-$. So the minimum over $[0,1]$ is attained at an endpoint.
+\end{proof}
+
+\subsection{The case \texorpdfstring{$\lambda>1$}{lambda>1}}
+
+\begin{proposition}\label{prop:big}
+If $\lambda>1$, then every excursion with curvature of the form $\cn$ satisfies $e(I)\ge15.3387$.
+\end{proposition}
+\begin{proof}
+Now $k>1/\sqrt2$, so $c\ge4k$ by Lemma~\ref{lem:cn}, and $c>\sqrt{2/(2k^2-1)}$.
+
+(a) By $2E=K$, each full period has excess $8cJ-8K/c=K\bigl(4c(2k^2-1)-8/c\bigr)$, which increases with $c$. With $c\ge4k$ and $k>0.908$ this exceeds $16.7$.
+
+(b) Here $1/\sqrt2<k\le k_8<0.942$, so $2E-K\ge0$. By \eqref{eq:cn2} and \eqref{eq:cn3}, the lower bound for $e(I)$ obtained from a lower bound for $c$ is smallest for $N=1$, because the bound for $c$ grows with $N$ and each full period adds $8cJ-8K/c\ge0$. (Indeed $c^2>2/(2k^2-1)$, and $J/K=E/K-1+k^2\ge\frac12(2k^2-1)$ when $2E\ge K$.)
+
+(c) Here $c$ is given by \eqref{eq:cn4}. The expression
+\[
+\max_{\phi_0}\bigl(E_0-\tfrac12F_0\bigr)-(2E-K)=-\int_0^{\phi_*}f\,d\phi-2\int_{\phi_*}^{\pi/2}f\,d\phi,\qquad f=\frac{\frac12-k^2\sin^2\phi}{\Delta(\phi)},\quad f(\phi_*)=0,
+\]
+is strictly increasing in $k$, since $\partial_kf<0$ for $\phi>0$ and $f(\phi_*)=0$. It is negative at $k=0.85$, so there is no excursion of type (c) with $N=1$ and $k\le0.85$. On the remaining parameter ranges the program covers the $(k,\phi_0)$-rectangles by boxes. On each box it either shows that no admissible $c$ exists or bounds $e(I)$ from below, using the largest of the available lower bounds for $c$. In case (b) the two end pieces of $I$, on which $u$ runs over $[-F_0,0]$ and $[4NK,4NK+F_0]$, together contribute $4cJ_0-4F_0/c$ to $e(I)$. On a box with $\phi_0\ge\phi_a$ this is replaced by the same expression at $\phi_a$, or by $0$ if that is larger. This is allowed because $\kappa\ge\kappa_0\ge1$ on the end pieces. Near $k=1$ it uses $c\ge2(K-2E)$, which follows from \eqref{eq:cn4}, $\sin\vartheta\le1$ and $E_0-\frac12F_0\ge-\frac12(K-2E)$. The result is
+\begin{equation}\tag{I2}\label{I2}
+e(I)\ge15.3387\ \text{ in case (b)},\qquad e(I)\ge15.3466\ \text{ in case (c), }N=1 .
+\end{equation}
+For (c) with $N\ge2$ we have $k>k_8$. From \eqref{eq:cn5}, $e(I)\ge4c(2N-1)J-8NK/c\ge2\bigl(6cJ-8K/c\bigr)$ whenever the bracket is positive. From \eqref{eq:cn4} in the same way as above, $c\ge4(N-\frac12)(K-2E)\ge6(K-2E)$, and also $c\ge4k$. The program certifies
+\begin{equation}\tag{I3}\label{I3}
+2\bigl(6cJ-8K/c\bigr)\ge20.67\qquad(0.90\le k<1,\ c\ge\max\{4k,6(K-2E)\}).
+\end{equation}
+\end{proof}
+
+\subsection{The case \texorpdfstring{$\lambda\le1$}{lambda<=1}}
+
+\begin{proposition}\label{prop:dimple}
+Let $\lambda\le1$. Then every excursion is of type \textup{(b)} in Lemma~\ref{lem:cn}, with $k<0.777$. Put $\delta(I)=\ell(I)-2\vartheta=\int_I(1-\kappa)\ds$. If $\delta(I)>0$, then
+\[
+e(I)>15.33378\qquad\text{or}\qquad e(I)>31.6\,\delta(I)^{1/3}.
+\]
+\end{proposition}
+\begin{proof}
+The cases $F=0$, $\dn$, $\sech$, (a) and (c) all need $\lambda>1$. So $I$ is of type (b). If $k>1/\sqrt2$, then $c\ge4k$ and $1\ge\lambda\ge8k^2(2k^2-1)$, so $k^2\le\frac14(1+\sqrt2)$ and $k<0.777$. Write $D_1=2E-K>0$, $s_0=\sin\phi_0$ and
+\[
+\tilde J=\frac J{k^2},\quad\tilde J_0=\frac{J_0}{k^2},\quad\tilde H=\frac{K-E}{k^2}=\int_0^{\pi/2}\!\frac{\sin^2t}{\Delta}\,dt,\quad\tilde H_0=\frac{F_0-E_0}{k^2}=\int_0^{\phi_0}\!\frac{\sin^2t}\Delta\,dt .
+\]
+These four quantities are nondecreasing in $k$.
+
+\emph{One period, $N=1$.} Put $D=2D_1+2E_0-F_0$. By \eqref{eq:cn2}, $c=D/(ks_0\Delta_0)$, and \eqref{eq:cn3} gives
+\begin{equation}\label{eq:ek}
+\frac{e(I)}k=\frac{4D}{s_0\Delta_0}\,(2\tilde J+\tilde J_0)-4s_0\Delta_0\,\frac{2K+F_0}D .
+\end{equation}
+Further, $(2K+F_0)-D=k^2(4\tilde H+2\tilde H_0)$ and $1-\Delta_0=k^2s_0^2/(1+\Delta_0)$. Together with $\arcsin z\ge z+\frac16z^3+\frac3{40}z^5$ this gives
+\begin{equation}\label{eq:dk}
+\frac{\delta(I)}{k^3}\le4s_0\Bigl[\Delta_0\,\frac{4\tilde H+2\tilde H_0}D-\Bigl(\frac1{1+\Delta_0}+\frac16+\frac3{40}k^2s_0^2\Bigr)s_0^2\Bigr].
+\end{equation}
+The powers of $k$ cancel in $e(I)/\delta(I)^{1/3}$.
+
+\emph{Small $k$.} Let $0<k\le k_s:=0.12$ and
+\[
+C_1=\frac1{2(1-k_s^2)^{3/2}},\quad C_2'=\frac32+\frac{5k_s^2}{8(1-k_s^2)^{5/2}},\quad b=1-\tfrac12C_2'k_s^2,\quad R=\frac{C_1+C_2'}{2b},\quad S=\pi+\phi_0 .
+\]
+For $0\le v\le k_s^2$ Taylor's formula gives $(1-v)^{-1/2}\le1+C_1v$ and $(1-2v)(1-v)^{-1/2}\ge1-C_2'v$. Note that $D=\bigl(\int_0^\pi+\int_0^{\phi_0}\bigr)(1-2k^2\sin^2t)\Delta^{-1}dt$, that $2K+F_0=\bigl(\int_0^\pi+\int_0^{\phi_0}\bigr)\Delta^{-1}dt$, and that $\bigl(\int_0^\pi+\int_0^{\phi_0}\bigr)\sin^2t\,dt\le\frac12S$. Hence $D\ge bS$ and $(2K+F_0)/D\le1+Rk^2$. Inserting this in \eqref{eq:ek}, and using $\Delta_0\le1-\frac12k^2s_0^2$ and $\arcsin z\ge z+\frac16z^3$ for $\delta$, we get
+\begin{equation}\label{eq:small}
+e(I)\,\frac{s_0}k\ge2bS\bigl(S+\tfrac12\sin2\phi_0\bigr)-4(1+Rk_s^2)s_0^2,\qquad
+\delta(I)\,\frac{s_0^3}{k^3}\le4s_0^4\bigl(R-\tfrac23s_0^2\bigr).
+\end{equation}
+The quotient of the first bound by the cube root of the second is a lower bound for $e(I)/\delta(I)^{1/3}$ that depends on $\phi_0$ only.
+
+\emph{Certificate.} The program covers $\phi_0\in[0,\frac\pi2]$ by $32$ intervals in \eqref{eq:small}, and $[0.12,0.777]\times[0,\frac\pi2]$ by adaptive boxes in \eqref{eq:ek} and \eqref{eq:dk}. Boxes on which $\kappa_0<1$ or $\delta(I)\le0$ throughout are discarded. The result is
+\begin{equation}\tag{I4}\label{I4}
+N=1,\ \delta(I)>0\ \Longrightarrow\ e(I)\ge15.3355\ \text{ or }\ e(I)\ge31.6001\,\delta(I)^{1/3}.
+\end{equation}
+
+\emph{Several periods, $N\ge2$.} Let first $k\le0.42$ and $P=E_0-\frac12F_0\ge0$. Since $1-2k^2\sin^2\phi$ is decreasing on $[0,\frac\pi2]$, its mean with weight $\Delta^{-1}$ over $[0,\phi_0]$ is at least that over $[0,\frac\pi2]$, that is, $D_1F_0\le2KP$. Hence $(2NK+F_0)/(ND_1+P)\le2K/D_1$, and from \eqref{eq:cn2} and \eqref{eq:cn3}
+\[
+\ell(I)\le\frac{4ks_0K}{D_1},\qquad\delta(I)\le\ell(I)-4ks_0\le\frac{8k^3s_0\tilde H}{D_1},\qquad c\ge\frac{4D_1}{ks_0},\qquad E(I)\ge16cJ\ge\frac{64D_1k\tilde J}{s_0}.
+\]
+With $s_0\le1$ this gives
+\[
+\frac{e(I)}{\delta(I)^{1/3}}\ge\Bigl(64D_1\tilde J-\frac{4K}{D_1}\Bigr)\Bigl(\frac{8\tilde H}{D_1}\Bigr)^{-1/3}.
+\]
+Let now $0.42\le k<0.777$. The mean of $\cn^2$ over the range of $u$ is at least its mean $J/(k^2K)$ over a period, because the two extra pieces of length $F_0$ lie next to maxima of $\cn^2$. So $E(I)/\ell(I)\ge c^2J/K$, and by \eqref{eq:cn2} $c\ge4ND_1/\sin\vartheta\ge8D_1/\sin\vartheta$, since $D_1>0$ and hence $P\ge0$. The program certifies that $E(I)>3\ell(I)$ for every excursion of type (b) with $\lambda\le1$ (see Section~\ref{sec:int}), so $e(I)>\frac23E(I)\ge\frac{32}3cJ$. The two estimates give
+\begin{equation}\tag{I5}\label{I5}
+N\ge2\ \Longrightarrow\ e(I)\ge36.76\,\delta(I)^{1/3}\ (k\le0.42,\ \delta(I)>0),\qquad e(I)\ge16.09\ (0.42\le k<0.777).
+\end{equation}
+\end{proof}
+
+\subsection{Conclusion for contacts of one sign}
+
+\begin{proposition}\label{prop:one}
+Let $n\in\{1,2\}$ and $d\in[0.1143,0.1158]$. If a minimiser $\gamma$ of $B(2\pi n+d)$ touches the unit circle with one sign only, then $e(\gamma)>15.33378\ge2A$.
+\end{proposition}
+\begin{proof}
+Reversing the orientation if necessary, assume $C_-=\emptyset$. Let $w$ be the turning number. If $|w|\ge n+1$, Lemma~\ref{lem:turn} and the monotonicity of \eqref{eq:Cn} in $n$ and $d$ give $e(\gamma)\ge C_n(d)\ge C_2(0.1158)>15.33399$.
+
+Let $|w|\le n$. The function $T-i\gamma$ is absolutely continuous and vanishes on $C_+$, so its derivative vanishes almost everywhere on $C_+$. There $\gamma''=iT=-\gamma$, that is, $\kappa=1$. Hence
+\begin{equation}\label{eq:sum}
+\sum_I\int_I(1-\kappa)\ds=2\pi n+d-2\pi w\ge d,\qquad e(\gamma)=\sum_Ie(I),
+\end{equation}
+where the sums run over all (at most countably many) excursions, the first converges absolutely, and all $e(I)$ are positive.
+
+If $\lambda>1$, then by \eqref{eq:sum} some excursion has $\int_I(\kappa-1)\ds<0$. By Lemma~\ref{lem:dn} and the remark on $F=0$, its curvature is of the form $\cn$, and Proposition~\ref{prop:big} gives $e(\gamma)\ge e(I)\ge15.3387>15.33378$.
+
+If $\lambda\le1$, Proposition~\ref{prop:dimple} applies to all excursions. If one of them has $e(I)>15.33378$, we are done. Otherwise $e(I)>31.6\,\delta(I)^{1/3}$ whenever $\delta(I)>0$. The sum of the positive $\delta(I)$ is at least $d$ by \eqref{eq:sum}, and $t\mapsto t^{1/3}$ is subadditive. So
+\[
+e(\gamma)\ge31.6\sum_{\delta(I)>0}\delta(I)^{1/3}\ge31.6\Bigl(\sum_{\delta(I)>0}\delta(I)\Bigr)^{1/3}\ge31.6\,d^{1/3}\ge31.6\cdot0.1143^{1/3}>15.33378 .\qedhere
+\]
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}\label{sec:proof}
+
+Let $d\in[0.1143,0.1158]$. We use the following inequalities between explicit numbers:
+\begin{equation}\label{eq:num}
+\begin{gathered}
+C_2(0.1158)>15.33399,\qquad 2\pi+0.1158<6.41482,\\
+4\pi+0.1143>6.41812,\qquad 4\pi+0.1158-6.41482<2\pi .
+\end{gathered}
+\end{equation}
+
+\emph{Comparison with $C_2$.} The function $C_2$ is decreasing, so $C_2(d)\ge C_2(0.1158)>15.33378\ge2A$.
+
+\emph{Comparison with $e_1$.} Let $\gamma$ be a minimiser of $B(2\pi+d)$. Translate it inside $\D$ until it touches the unit circle; this does not change $e$. If it touches with one sign only, then $e(\gamma)>2A$ by Proposition~\ref{prop:one}. If it touches with both signs, then $e(\gamma)>2A$ by Lemma~\ref{lem:both}, since its length is less than $6.41482$. So $e_1(d)>2A$.
+
+\emph{The value $e_2(d)$.} Lemma~\ref{lem:comp} and \eqref{eq:num} give $e_2(d)\le2A$. Let $\gamma$ be a minimiser of $B(4\pi+d)$, again translated so that it touches the circle. By Proposition~\ref{prop:one} contacts of one sign would give $e(\gamma)>2A$. So both signs occur, and $e(\gamma)\ge2A$ by Lemma~\ref{lem:both}. Hence $e_2(d)=2A$.
+
+\emph{The minimisers.} Let $\gamma$ be as in the last step, with $e(\gamma)=2A$. The sets $C_+$ and $C_-$ are compact and disjoint, so they have positive distance in $\R/L\Z$. Going once around $\gamma$, the sign of contact therefore changes finitely often, an even number of times, and at least twice. Between two consecutive contacts of opposite sign lies an arc without interior contacts that is a reversal, or the mirror image of one, and costs at least $A>0$. The remaining arcs have $p=0$ at their ends and cost at least $0$. So there are exactly two such arcs, $\alpha_1$ and $\alpha_2$, both of excess $A$, and the remaining two arcs have excess $0$. By Lemma~\ref{lem:id} these are wall arcs, one in $C_-$ of length $q_1\ge0$ and one in $C_+$ of length $q_2\ge0$. By Lemma~\ref{lem:rev}, the end of $\alpha_i$ is $-1$ times its start. Along the two wall arcs the position is multiplied by $e^{-iq_1}$ and by $e^{iq_2}$. Going once around $\gamma$ we get $(-1)\,e^{-iq_1}\,(-1)\,e^{iq_2}=1$. Thus $q_2-q_1\in2\pi\Z$. By \eqref{eq:num}, $q_1+q_2=4\pi+d-\ell(\alpha_1)-\ell(\alpha_2)\le4\pi+0.1158-6.41482<2\pi$. So $q_1=q_2$. Finally $\int_{\alpha_i}\kappa\ds=0$, so $2\pi w=-q_1+q_2=0$. The ends of $\alpha_1$ are antipodal points of the unit circle, so the translation made at the beginning was the identity. \hfill$\square$
+
+\begin{proof}[Proof of Corollary \ref{cor}]
+For $n=2$ and $d=0.115$ the left side is $2A$ and the right side is larger, by Theorem~\ref{main}.
+\end{proof}
+
+\begin{remark}
+By the uniqueness in Lemma~\ref{lem:rev}(2), which was proved before in \cite[Section~15]{ZC}, $\alpha_1$ and the mirror image of $\alpha_2$ agree up to a rotation, and $q_1=q_2$ is determined by the length. So the minimiser in Theorem~\ref{main} is unique up to rotations, reflections and reparametrisation. For $n\ge3$ the entry $2A$ plays no role, because $C_n(d)\le C_3(0)=\frac{14\pi}3<14.67<2A$.
+\end{remark}
+
+\section{Verification}\label{sec:ver}
+
+\subsection{Interval arithmetic}\label{sec:int}
+
+\begin{sloppypar}
+The certificates (I1)--(I5) are produced by two Python programs that use only the standard library. The first, \texttt{verify\_proof.py}, gives \eqref{I3}, the bound $k_8<0.942$, the exclusion of $k\le0.85$ in case (c) of Proposition~\ref{prop:big}, and the bound $E(I)>3\ell(I)$ used for \eqref{I5}. The second, \texttt{verify\_n2\_strict.py}, gives \eqref{I1}, \eqref{I2}, \eqref{I4} and \eqref{I5}, the bound $k_8>0.908$, and both enclosures in Lemma~\ref{lem:rev}. They assume that the basic operations are rounded correctly to double precision (IEEE-754), and round every result outward by one unit in the last place. No accuracy is assumed for library functions. Square and cube roots are checked by multiplication, sine and cosine are enclosed by alternating Taylor sums, and $\pi/2$ is enclosed by the sign of the cosine. Elliptic integrals are enclosed by left and right Riemann sums of monotone integrands. A failed check stops the program. The decimals in this paper are read from the output, which prints lower bounds rounded down and upper bounds rounded up. Both programs were run again for this paper with Python 3.13.18 and passed all checks. The second one takes about a minute and a half. The margins are small in two places: in \eqref{I2}, $15.3387$ against $15.33378$, and in the choice of the constant $31.6$ in \eqref{I4}. They reflect the box sizes and the enclosure of $2A$, not the true values; see Section~\ref{sec:num}.
+\end{sloppypar}
+
+For $E(I)>3\ell(I)$ the first program uses $E(I)/\ell(I)\ge c^2J/K$ and lower bounds for $c$ from \eqref{eq:cn2} with $N=1$. For $k\le0.45$ it uses $c\ge2D_1/k$ and $J\ge\frac\pi4k^2$, so $c^2J/K\ge\pi D_1^2/K$, which decreases in $k$. The rest of $(0,0.777]$ is divided at $0.60$, $0.70$, $0.74$ and $0.76$, and on each part the range of $\phi_0$ is divided at one point $p$. For $\phi_0\le p$ the program uses $c\ge2D_1/(k\sin p\,\Delta(p))$; it checks that $2k^2\sin^2p\le1$, so that $\sin\phi\,\Delta(\phi)$ is increasing on $[0,p]$. For $\phi_0\ge p$ it uses $c\ge4(D_1+P)/\sin\vartheta$ with $P\ge\min\{E(p,k)-\frac12F(p,k),\frac12D_1\}$. The least value found for the ratio is $3.108$.
+
+\begin{sloppypar}
+A third program, \texttt{check\_constants.py}, verifies \eqref{eq:num}, the inequality $31.6\cdot0.1143^{1/3}>15.33378$, the bound $K(1/\sqrt2)<1.8541$ and the main numerical comparisons in the proof of Lemma~\ref{lem:rev}(1) in exact rational arithmetic. It encloses $\pi$ by Machin's formula, and it uses the series
+\[
+K(1/\sqrt2)=\frac\pi2\sum_{j\ge0}\binom{2j}j^2 32^{-j}.
+\]
+\end{sloppypar}
+
+\subsection{Formal proof}\label{sec:lean}
+
+Some steps have been checked in Lean 4 (version 4.37.1), without Mathlib. The theorems hold for an arbitrary totally ordered commutative ring, given by a list of axioms in the code. They are the following.
+\begin{itemize}
+\item \texttt{reversal\_endpoint\_conservation}: equations \eqref{eq:xy} and \eqref{eq:ends} with $\lambda=-1$ and $F>0$ imply $\kappa_0=1$, $\kappa_1=-1$, $M=0$ and $x(0)=-x(\ell)$.
+\item \texttt{dimple\_dichotomy\_lower\_bound}: the last step in the proof of Proposition~\ref{prop:one}, for finitely many excursions.
+\item \texttt{equal\_arcs\_of\_closure} and \texttt{zero\_winding\_of\_equal\_arcs}: $q_1=q_2$ and $w=0$ in Section~\ref{sec:proof}.
+\item The theorems \texttt{nbhd\_*}: the inequalities \eqref{eq:num} and $31.6\cdot0.1143^{1/3}>15.33378$, in integer arithmetic, with $\pi$ replaced by one of its bounds $3.141592653589793$ and $3.141592653589794$.
+\item \texttt{strict\_double\_reversal\_assembly}: the final logical step. The analytic facts, such as $e_1(d)>2A$, are hypotheses of this theorem.
+\end{itemize}
+The code contains no unproved statements, and the theorems use at most the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The following are \emph{not} formalised: the existence of minimisers, the variational equations, the elliptic-function formulas, Sections \ref{sec:rev} and \ref{sec:one} apart from the steps listed above, the certificates (I1)--(I5), and the bounds for $\pi$. Theorem~\ref{main} as a whole is therefore not formally proved.
+
+\subsection{Numerical experiments}\label{sec:num}
+
+The following floating-point computations are not part of the proof. They were made with a separate program that shares no code with the interval programs.
+\begin{itemize}
+\item Integrating \eqref{eq:el} with $\lambda=-1$ from the wall and solving for the end conditions gives $2A=15.315154$ and $2\ell(\alpha)=6.41652$. This agrees with \cite{ZC}.
+\item $C_2(0.115)=15.33656$ and $C_2(0.1158)=15.33399$. The equation $C_2(d)=2A$ has the solution $d=0.12167$.
+\item On a grid of $400\times400$ points $(k,\phi_0)$, the least value of $e(I)/\delta(I)^{1/3}$ among dimples with $N=1$, $\lambda\le1$, $\kappa_0\ge1$, $\delta(I)>0$ and $e(I)\le15.33378$ was $32.83$ (a local refinement gives $32.825$); for $N=2$ and $N=3$ it was above $100$.
+\item On grids of $(k,\phi_0)$, the least excess found for $\lambda>1$ was $16.82$ in case (b) and $17.07$ in case (c). For case (a) with $c=4k_8$ it is $16.91$, and the excess in case (c) comes arbitrarily close to this value as $\phi_0\to0$.
+\item A closed curve of length $2\pi+d$ with one dimple has excess $15.813$ at $d=0.115$, and its excess equals $2A$ at $d=0.1015$.
+\end{itemize}
+
+\subsection{Code}
+
+The programs, their output, the Lean code and records of the AI sessions are available at \url{https://github.com/ssong26/Elastic_Wire_Reversal}.
+
+\section*{Human and AI contributions}
+
+The author chose the problem and the direction of the work, and asked for the tests described below. The mathematics was found by AI systems. Gemini Neon Medium (Google), used through Antigravity, found the proof of Theorem~\ref{main} and wrote the interval programs and the Lean code. GPT-6.3 Astra Light (OpenAI), used through Codex, proposed the interval $[0.1143,0.1158]$ in place of a wider one that was partly wrong. Claude Opus 5.6 (Anthropic) wrote the existence argument in the proof of Lemma~\ref{lem:rev}(1) and the separate floating-point program of Section~\ref{sec:num}, searched the literature, ran the programs and the Lean code again, and drafted the manuscript.
+
+Earlier versions of the proof and of the interval programs were reviewed by Gemini Neon Medium in four separate sessions and by GPT-6.3 Astra Light in three rounds. These reviews found a wrong estimate for excursions with several periods, gaps in the existence proof for the optimal reversal, error bounds in the interval arithmetic that were not justified, a sign error in the multiplier, and an incorrect end of the interval for $d$. All of these have been corrected. The Lean code and the full text were written after these reviews. GPT-6.3 Astra Light then reviewed the full text, the programs and the statements proved in Lean. It found no error in the main argument, but it found several steps that were not fully justified: the regularity of critical points, the value of $\kappa$ on the contact set, the closing condition for the minimisers, and the description of the programs. It also proposed the proof of uniqueness in Lemma~\ref{lem:rev}(2). Claude Opus 5.6 checked these points and revised the text accordingly. In a further round GPT-6.3 Astra Light checked the revised passages. It found no error in the proof, corrected one statement about which program gives which bound, and asked for a few clarifications, which Claude Opus 5.6 made. Lemma~\ref{lem:rev}(1) in its present form was checked by Claude Opus 5.6 in a separate session, which found no error. The author checked the overall logic of the proof and whether the statements express what is proved. The author did not check the details of the estimates, the programs or the Lean code. The paper has not been peer reviewed. The author takes responsibility for the content.
+
+\begin{thebibliography}{9}
+\bibitem{BW} S. Bartels, P. Weyer, Computing confined elasticae, \emph{Adv. Contin. Discrete Models} (2022). \href{https://doi.org/10.1186/s13662-022-03731-7}{doi:10.1186/s13662-022-03731-7}.
+\bibitem{DMR} P. W. Dondl, L. Mugnai, M. R\"oger, Confined elastic curves, \emph{SIAM J. Appl. Math.} \textbf{71} (2011), no.~6, 2205--2226. \href{https://doi.org/10.1137/100805339}{doi:10.1137/100805339}.
+\bibitem{Mug} L. Mugnai, Confined elastic wires of large length: the sharp second-order asymptotics, preprint, \href{https://arxiv.org/abs/2609.10605}{arXiv:2609.10605} (2026).
+\bibitem{Qian} Q. Qian, Limiting excess energy equals $\min(e_1(d),2(2\pi-d))$ for every phase $d$, Physics Commons, issue 9667 (2026). \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/9667}.
+\bibitem{Soga} Y. Soga, Exact finite-length comparisons for a closed elastic wire in a disk, Physics Commons, issue 9740 (2026). \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/9740}.
+\bibitem{Woj} S. Wojtowytsch, Confined elasticae and the buckling of cylindrical shells, \emph{Adv. Calc. Var.} \textbf{14} (2021), no.~4, 555--587. \href{https://doi.org/10.1515/acv-2019-0033}{doi:10.1515/acv-2019-0033}.
+\bibitem{ZC} X. Zhang, Z. Cui, Where does a long confined elastic wire store a fractional turn?, Physics Commons, issue 8885, problem PC-90989 (2026). \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/8885}. Section numbers refer to the accompanying note, \url{https://github.com/DelicateNorman/wire-phase}, commit \texttt{38a237a}.
+\end{thebibliography}
+\end{document}

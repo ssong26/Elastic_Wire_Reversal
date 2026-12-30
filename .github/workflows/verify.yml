@@ -1,0 +1,60 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Interval programs and numerical checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - run: sh run_checks.sh
+
+  lean:
+    name: Lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install elan
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build
+        run: |
+          set -euo pipefail
+          lake build 2>&1 | tee "$RUNNER_TEMP/build.log"
+          if grep -qE "sorryAx|declaration uses .sorry." "$RUNNER_TEMP/build.log"; then exit 1; fi
+      - name: Check the axioms
+        run: |
+          set -euo pipefail
+          {
+            echo 'import ElasticWire'
+            for t in reversal_endpoint_conservation dimple_dichotomy_lower_bound equal_arcs_of_closure \
+                     zero_winding_of_equal_arcs strict_double_reversal_assembly nbhd_C2_gt_twoA nbhd_C2_at_0115 \
+                     nbhd_cbrt_gt_twoA nbhd_L1_lt_twoL nbhd_L2_gt_twoL nbhd_excess_arc_lt_two_pi; do
+              echo "#print axioms ElasticWire.$t"
+            done
+          } > "$RUNNER_TEMP/Check.lean"
+          lake env lean "$RUNNER_TEMP/Check.lean" | tee "$RUNNER_TEMP/axioms.txt"
+          test "$(grep -cE 'depends on axioms|does not depend on any axioms' "$RUNNER_TEMP/axioms.txt")" = 11
+          # remove the three standard axioms; nothing may remain inside the brackets
+          if grep -o '\[.*\]' "$RUNNER_TEMP/axioms.txt" | sed -E 's/propext|Classical\.choice|Quot\.sound|[][, ]//g' | grep -q .; then exit 1; fi
+          echo "PASS: only standard axioms" >> "$GITHUB_STEP_SUMMARY"

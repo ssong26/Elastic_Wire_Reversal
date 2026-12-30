@@ -1,0 +1,5 @@
+[PASS] Reversal calibration (not used in the paper): certified HJB/(1-h^2) <= -0.0000047 < 0 over all (h,x) in [-1,1]^2 in 10192 boxes; 1-reversal bound = 472/75 >= 6.293333 > 2*pi.
+[PASS] Bound E > 3 length (lambda <= 1): certified E(I)/L >= 3.1082 > 3.0 (hence e(I) > 2*L) on all of (0, 0.777], all N >= 1.
+[PASS] Excursions with lambda > 1, incl. (I3): certified unconditionally e(I) >= 12.8346 > 4*pi (y(a)=-sin a), e(I) >= 14.1775 > 4*pi (y(a)=+sin a, N=1), e(I) >= 20.6713 > 4*pi (y(a)=+sin a, N>=2), and figure-8 e(I) >= 15.2758 > 4*pi.
+
+ALL INTERVAL-ARITHMETIC CERTIFICATES PASSED WITH ZERO ERRORS!

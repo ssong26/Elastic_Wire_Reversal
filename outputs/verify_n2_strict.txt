@@ -1,0 +1,5 @@
+[PASS] Optimal reversal: certified k* in [0.65695, 0.65705], 2A in [15.29794, 15.33378], 2*L* in [6.41482, 6.41812] > 2*pi+0.1158 (6.39899), N>=2 reversals have 2*A_N >= 32.14 > 6*pi >= 2A, C2(0.115) >= 15.33655 > 2A, C2(0.1158) >= 15.33399 > 2A, C1(0.115) >= 18.28282 > 2A.
+[PASS] lambda > 1 wavelike > 2A: certified figure-8 >= 16.7251, y(a)<0 >= 15.3387, y(a)>0 (N=1) >= 15.3466 (all > 15.33378 >= 2A; N>=2 is (I3), certified by verify_proof.py).
+[PASS] lambda <= 1 dimple bound: certified on (0, 0.777] either e(I) > 15.33378 (min above cutoff = 15.3355) or e(I)/d(I)^(1/3) >= 31.6001 > 31.6 (so 31.6*0.115^(1/3) >= 15.36690 > 15.33378; N >= 2: c3 >= 36.76 on (0, 0.42], e(I) >= 16.0927 on [0.42, 0.777]).
+
+ALL n=2 STRICT DOUBLE-REVERSAL CERTIFICATES PASSED WITH ZERO ERRORS!

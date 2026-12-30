@@ -1,0 +1,59 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-90989",
+  "models": [
+    "gemini-4-neon-medium"
+  ],
+  "harness": "Antigravity",
+  "started": "2026-12-29T08:03:35Z",
+  "ended": "2026-12-30T02:05:35Z",
+  "events": 1134,
+  "events_with_time": 1134,
+  "unreadable_lines": 0,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "The text of five fetched third-party web pages; each place is marked.",
+    "The sessions with Codex and Claude; the reports are in audit/.",
+    "The end of the main session after the export of 2026-12-30T02:05Z."
+  ],
+  "removed": {
+    "email": 2,
+    "home directory": 777,
+    "project folder": 577,
+    "session folder": 180,
+    "home folder": 22,
+    "the author's problem list": 1827,
+    "user name": 96,
+    "third-party page": 5,
+    "platform boilerplate": 57
+  },
+  "sources": [
+    {
+      "file": "main_conversation.jsonl",
+      "sha256": "58eedd40f259c72f39ad9372171ab00f86a11aa90744f2bbc4695f489f587462",
+      "records": 793
+    },
+    {
+      "file": "subagent_01_adversarial_proof_referee.jsonl",
+      "sha256": "d607bc5d6a2bce762fb70909222b171b2b2d4d3b32871e408a4fe2ad6c25e383",
+      "records": 21
+    },
+    {
+      "file": "subagent_02_second_adversarial_referee.jsonl",
+      "sha256": "a036e5adfe07fb8a59260f163ad1e97f5c4ee2a9fc519437d669e89b93709f82",
+      "records": 19
+    },
+    {
+      "file": "subagent_03_adversarial_referee_n2.jsonl",
+      "sha256": "497fe33d61307f7d879df6a8d008ab300cc39ee89880cb0e7f0e0ffe9d9888eb",
+      "records": 14
+    },
+    {
+      "file": "subagent_04_second_adversarial_referee_n2.jsonl",
+      "sha256": "0355300ffd896242360a00aec7da52def80972e3a1e0bad2507da74eccf4b3b6",
+      "records": 29
+    }
+  ],
+  "note": "422 tool outputs that the converter had labelled as assistant messages were relabelled as tool results."
+}
